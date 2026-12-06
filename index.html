@@ -329,6 +329,10 @@
                     <p id="live-price-pct" class="text-[10px] md:text-xs font-black mono text-slate-400 whitespace-nowrap leading-none">--%</p>
                 </div>
             </div>
+            <button onclick="scrollToOracle()" class="btn-neural bg-gradient-to-r from-cyan-500 to-emerald-500 text-black text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-2.5 sm:px-3 py-2 rounded-xl flex items-center gap-1 shrink-0 shadow-[0_0_15px_rgba(6,182,212,0.4)]">
+                <i class="fas fa-bolt"></i>
+                <span>ENTRAR / VENDER</span>
+            </button>
             <button onclick="generateAIReport()" class="btn-neural bg-amber-500/10 border border-amber-500/40 text-amber-400 hover:bg-amber-500/20 text-[10px] font-black uppercase tracking-widest px-2.5 sm:px-3 md:px-4 py-2 rounded-xl flex items-center gap-1.5 shrink-0">
                 <i class="fas fa-brain text-amber-400"></i>
                 <span class="hidden sm:inline">RELATÓRIO PREDITIVO IA</span>
@@ -363,7 +367,7 @@
     <main id="tab-live" class="flex-1 p-3 md:p-8 grid grid-cols-12 gap-4 md:gap-6 max-w-[1700px] mx-auto w-full overflow-hidden">
 
         <!-- BOTÃO & ORÁCULO DE CICLO INSTITUCIONAL (ENTRAR × TETO DA ALTA × HORA DE VENDER) -->
-        <div class="col-span-12 glass-card p-4 md:p-5 border-2 border-cyan-500/40 bg-gradient-to-r from-slate-950 via-cyan-950/20 to-slate-950">
+        <div id="cycle-oracle-box" class="col-span-12 glass-card p-4 md:p-5 border-2 border-cyan-500/40 bg-gradient-to-r from-slate-950 via-cyan-950/20 to-slate-950">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-4">
                 <div>
                     <span class="text-[9px] font-black uppercase tracking-widest text-cyan-400 mono"><i class="fas fa-satellite-dish mr-1"></i>ORÁCULO DE CICLO INSTITUCIONAL & ON-CHAIN</span>
@@ -1134,6 +1138,15 @@
                 : p <= 42200 ? "SINAL DE COMPRA NO FUNDO DE CAPITULAÇÃO"
                 : "AGUARDAR: PREÇO NO MEIO DO CANAL (EVITE TOPO DE REPIQUE)";
             showToast(`ORÁCULO ATUALIZADO: ${statusTxt}`);
+        }
+
+        function scrollToOracle() {
+            switchTab('live');
+            triggerCycleOracle();
+            const box = document.getElementById('cycle-oracle-box');
+            if (box) {
+                box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
         }
 
         function copyLevelPrice(type) {
