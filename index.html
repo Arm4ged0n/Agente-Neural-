@@ -93,11 +93,11 @@
             font-size: 11px;
             font-family: 'JetBrains Mono', monospace;
         }
-        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .logo-container { display: flex; align-items: center; gap: 10px; }
         .brain-logo-wrapper {
             position: relative;
-            width: 68px;
-            height: 68px;
+            width: 58px;
+            height: 58px;
             flex-shrink: 0;
             filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.75));
         }
@@ -262,82 +262,98 @@
     </div>
 
     <!-- CABEÇALHO PRINCIPAL DA APLICAÇÃO -->
-    <nav class="w-full max-w-full overflow-hidden border-b border-white/5 bg-black/80 backdrop-blur-xl px-3 md:px-8 py-3 md:py-4 flex justify-between items-center gap-2 sticky top-0 z-50">
-        <div class="logo-container min-w-0 flex-1">
-            <div class="brain-logo-wrapper">
-                <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
-                    <defs>
-                        <radialGradient id="jarvisCoreGlow" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-                            <stop offset="30%" stop-color="#fde047" stop-opacity="0.95" />
-                            <stop offset="65%" stop-color="#f97316" stop-opacity="0.45" />
-                            <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
-                        </radialGradient>
-                        <linearGradient id="holoGoldCyan" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#fde047" />
-                            <stop offset="50%" stop-color="#f97316" />
-                            <stop offset="100%" stop-color="#06b6d4" />
-                        </linearGradient>
-                    </defs>
+    <nav class="w-full max-w-full overflow-hidden border-b border-white/5 bg-black/80 backdrop-blur-xl px-3 md:px-8 py-3 md:py-4 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-2.5 sticky top-0 z-50">
+        <div class="flex items-center justify-between gap-2 min-w-0">
+            <div class="logo-container min-w-0 flex-1">
+                <div class="brain-logo-wrapper">
+                    <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
+                        <defs>
+                            <radialGradient id="jarvisCoreGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                                <stop offset="30%" stop-color="#fde047" stop-opacity="0.95" />
+                                <stop offset="65%" stop-color="#f97316" stop-opacity="0.45" />
+                                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+                            </radialGradient>
+                            <linearGradient id="holoGoldCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fde047" />
+                                <stop offset="50%" stop-color="#f97316" />
+                                <stop offset="100%" stop-color="#06b6d4" />
+                            </linearGradient>
+                        </defs>
 
-                    <circle cx="50" cy="50" r="46" fill="url(#jarvisCoreGlow)" opacity="0.35" />
+                        <circle cx="50" cy="50" r="46" fill="url(#jarvisCoreGlow)" opacity="0.35" />
 
-                    <g class="jarvis-ring-cw">
-                        <circle cx="50" cy="50" r="43" fill="none" stroke="url(#holoGoldCyan)" stroke-width="1.4" stroke-dasharray="18 6 4 6" opacity="0.9" />
-                        <circle cx="50" cy="7" r="2.2" class="node" />
-                        <circle cx="93" cy="50" r="2.2" class="node" style="animation-delay: 0.5s" />
-                        <circle cx="50" cy="93" r="2.2" class="node" style="animation-delay: 1s" />
-                        <circle cx="7" cy="50" r="2.2" class="node" style="animation-delay: 1.5s" />
-                    </g>
+                        <g class="jarvis-ring-cw">
+                            <circle cx="50" cy="50" r="43" fill="none" stroke="url(#holoGoldCyan)" stroke-width="1.4" stroke-dasharray="18 6 4 6" opacity="0.9" />
+                            <circle cx="50" cy="7" r="2.2" class="node" />
+                            <circle cx="93" cy="50" r="2.2" class="node" style="animation-delay: 0.5s" />
+                            <circle cx="50" cy="93" r="2.2" class="node" style="animation-delay: 1s" />
+                            <circle cx="7" cy="50" r="2.2" class="node" style="animation-delay: 1.5s" />
+                        </g>
 
-                    <g class="jarvis-ring-ccw">
-                        <ellipse cx="50" cy="50" rx="34" ry="14" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.75" />
-                        <ellipse cx="50" cy="50" rx="14" ry="34" fill="none" stroke="#f59e0b" stroke-width="1.1" opacity="0.8" />
-                        <ellipse cx="50" cy="50" rx="32" ry="20" transform="rotate(45 50 50)" fill="none" stroke="#fb923c" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.85" />
-                        <ellipse cx="50" cy="50" rx="32" ry="20" transform="rotate(-45 50 50)" fill="none" stroke="#06b6d4" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.85" />
-                        <circle cx="74" cy="26" r="2" class="node" style="animation-delay: 0.3s" />
-                        <circle cx="26" cy="74" r="2" class="node" style="animation-delay: 0.8s" />
-                        <circle cx="26" cy="26" r="2" class="node" style="animation-delay: 1.2s" />
-                        <circle cx="74" cy="74" r="2" class="node" style="animation-delay: 1.7s" />
-                    </g>
+                        <g class="jarvis-ring-ccw">
+                            <ellipse cx="50" cy="50" rx="34" ry="14" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.75" />
+                            <ellipse cx="50" cy="50" rx="14" ry="34" fill="none" stroke="#f59e0b" stroke-width="1.1" opacity="0.8" />
+                            <ellipse cx="50" cy="50" rx="32" ry="20" transform="rotate(45 50 50)" fill="none" stroke="#fb923c" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.85" />
+                            <ellipse cx="50" cy="50" rx="32" ry="20" transform="rotate(-45 50 50)" fill="none" stroke="#06b6d4" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.85" />
+                            <circle cx="74" cy="26" r="2" class="node" style="animation-delay: 0.3s" />
+                            <circle cx="26" cy="74" r="2" class="node" style="animation-delay: 0.8s" />
+                            <circle cx="26" cy="26" r="2" class="node" style="animation-delay: 1.2s" />
+                            <circle cx="74" cy="74" r="2" class="node" style="animation-delay: 1.7s" />
+                        </g>
 
-                    <circle cx="50" cy="50" r="21" fill="none" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="8 3" opacity="0.85" />
+                        <circle cx="50" cy="50" r="21" fill="none" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="8 3" opacity="0.85" />
 
-                    <g class="jarvis-core-pulse">
-                        <circle cx="50" cy="50" r="14" fill="url(#jarvisCoreGlow)" />
-                        <circle cx="50" cy="50" r="5.5" fill="#ffffff" />
-                        <path d="M50,36 L52,48 L64,50 L52,52 L50,64 L48,52 L36,50 L48,48 Z" fill="#fef08a" opacity="0.95" />
-                    </g>
-                </svg>
-            </div>
-            <div class="flex flex-col min-w-0">
-                <h1 class="text-sm sm:text-base md:text-xl font-black tracking-tighter text-white uppercase italic leading-tight whitespace-nowrap">
-                    NEURAL TRADER <span class="text-amber-400">BTC</span>
-                </h1>
-                <div class="flex items-center gap-1.5 mt-1">
-                    <div id="conn-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500 status-pulse shrink-0"></div>
-                    <span id="conn-status" class="text-[7px] sm:text-[8px] md:text-[9px] font-bold text-slate-400 uppercase tracking-wider truncate">INICIALIZANDO API BINANCE...</span>
+                        <g class="jarvis-core-pulse">
+                            <circle cx="50" cy="50" r="14" fill="url(#jarvisCoreGlow)" />
+                            <circle cx="50" cy="50" r="5.5" fill="#ffffff" />
+                            <path d="M50,36 L52,48 L64,50 L52,52 L50,64 L48,52 L36,50 L48,48 Z" fill="#fef08a" opacity="0.95" />
+                        </g>
+                    </svg>
                 </div>
+                <div class="flex flex-col min-w-0">
+                    <h1 class="text-sm sm:text-base md:text-xl font-black tracking-tighter text-white uppercase italic leading-tight truncate">
+                        NEURAL TRADER <span class="text-amber-400">BTC</span>
+                    </h1>
+                    <div class="flex items-center gap-1.5 mt-1">
+                        <div id="conn-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500 status-pulse shrink-0"></div>
+                        <span id="conn-status" class="text-[7px] sm:text-[8px] md:text-[9px] font-bold text-slate-400 uppercase tracking-wider truncate">INICIALIZANDO API BINANCE...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTÕES DE AÇÃO NO MOBILE -->
+            <div class="flex md:hidden items-center gap-1.5 shrink-0">
+                <button onclick="scrollToOracle()" class="btn-neural bg-gradient-to-r from-cyan-500 to-emerald-500 text-black text-[9px] font-black uppercase tracking-wider px-2.5 py-2 rounded-xl flex items-center gap-1 shrink-0 shadow-[0_0_15px_rgba(6,182,212,0.4)]">
+                    <i class="fas fa-bolt"></i>
+                    <span>ORÁCULO</span>
+                </button>
+                <button onclick="generateAIReport()" class="btn-neural bg-amber-500/10 border border-amber-500/40 text-amber-400 hover:bg-amber-500/20 text-[10px] font-black uppercase tracking-widest px-2.5 py-2 rounded-xl flex items-center gap-1 shrink-0">
+                    <i class="fas fa-brain text-amber-400"></i>
+                    <span>IA</span>
+                </button>
             </div>
         </div>
 
-        <div class="flex items-center gap-2.5 sm:gap-4 md:gap-6 shrink-0">
-            <div class="flex flex-col items-end justify-center">
-                <p id="live-price" class="text-base sm:text-lg md:text-2xl font-black tracking-tight text-white tabular-nums whitespace-nowrap leading-none">$ --,---.--</p>
-                <div class="flex items-center gap-1.5 mt-1">
-                    <span class="text-[7px] sm:text-[8px] text-slate-500 font-bold uppercase tracking-wider">24H</span>
-                    <p id="live-price-pct" class="text-[10px] md:text-xs font-black mono text-slate-400 whitespace-nowrap leading-none">--%</p>
+        <!-- LINHA DE PREÇO E BOTÕES DESKTOP -->
+        <div class="flex items-center justify-between md:justify-end gap-3 md:gap-5 pt-2 md:pt-0 border-t border-white/5 md:border-0 shrink-0">
+            <div class="flex md:flex-col items-baseline md:items-end justify-between w-full md:w-auto">
+                <p id="live-price" class="text-lg sm:text-xl md:text-2xl font-black tracking-tight text-white tabular-nums whitespace-nowrap leading-none">$ --,---.--</p>
+                <div class="flex items-center gap-1.5 md:mt-1">
+                    <span class="text-[8px] text-slate-500 font-bold uppercase tracking-wider">24H</span>
+                    <p id="live-price-pct" class="text-[11px] md:text-xs font-black mono text-slate-400 whitespace-nowrap leading-none">--%</p>
                 </div>
             </div>
-            <button onclick="scrollToOracle()" class="btn-neural bg-gradient-to-r from-cyan-500 to-emerald-500 text-black text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-2.5 sm:px-3 py-2 rounded-xl flex items-center gap-1 shrink-0 shadow-[0_0_15px_rgba(6,182,212,0.4)]">
-                <i class="fas fa-bolt"></i>
-                <span>ENTRAR / VENDER</span>
-            </button>
-            <button onclick="generateAIReport()" class="btn-neural bg-amber-500/10 border border-amber-500/40 text-amber-400 hover:bg-amber-500/20 text-[10px] font-black uppercase tracking-widest px-2.5 sm:px-3 md:px-4 py-2 rounded-xl flex items-center gap-1.5 shrink-0">
-                <i class="fas fa-brain text-amber-400"></i>
-                <span class="hidden sm:inline">RELATÓRIO PREDITIVO IA</span>
-                <span class="sm:hidden">IA</span>
-            </button>
+            <div class="hidden md:flex items-center gap-3 shrink-0">
+                <button onclick="scrollToOracle()" class="btn-neural bg-gradient-to-r from-cyan-500 to-emerald-500 text-black text-[10px] font-black uppercase tracking-wider px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shrink-0 shadow-[0_0_15px_rgba(6,182,212,0.4)]">
+                    <i class="fas fa-bolt"></i>
+                    <span>ENTRAR / VENDER</span>
+                </button>
+                <button onclick="generateAIReport()" class="btn-neural bg-amber-500/10 border border-amber-500/40 text-amber-400 hover:bg-amber-500/20 text-[10px] font-black uppercase tracking-widest px-4 py-2.5 rounded-xl flex items-center gap-1.5 shrink-0">
+                    <i class="fas fa-brain text-amber-400"></i>
+                    <span>RELATÓRIO PREDITIVO IA</span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -1479,7 +1495,7 @@
             if (changePct24h !== undefined && !isNaN(changePct24h)) {
                 const isUp = changePct24h >= 0;
                 elements.pricePct.textContent = `${isUp ? '+' : ''}${changePct24h.toFixed(2)}%`;
-                elements.pricePct.className = `text-[10px] md:text-xs font-black mono ${isUp ? 'text-emerald-400' : 'text-red-400'}`;
+                elements.pricePct.className = `text-[11px] md:text-xs font-black mono whitespace-nowrap leading-none ${isUp ? 'text-emerald-400' : 'text-red-400'}`;
                 const todayEl = document.getElementById('chg-today');
                 if (todayEl) {
                     todayEl.textContent = `${isUp ? '+' : ''}${changePct24h.toFixed(2)}%`;
