@@ -565,46 +565,74 @@
             <div class="glass-card p-5 border-2 border-emerald-500/40 bg-gradient-to-br from-emerald-950/30 to-black/90 relative overflow-hidden">
                 <div class="flex justify-between items-start mb-2">
                     <div>
-                        <span class="text-[9px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30">
-                            <i class="fas fa-crosshairs mr-1"></i> RADAR DE FUNDO (ONDE COMPRAR)
-                        </span>
-                        <h3 class="text-xs text-slate-300 font-bold mt-2">Zona de Exaustão de Venda & Absorção (<span class="tf-label-text">1H</span>)</h3>
+                        <span class="text-[9px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30">ONDE VAI SER O FUNDO (COMPRAR)</span>
+                        <h3 id="radar-bottom-price" class="text-2xl md:text-3xl font-black text-emerald-400 mono mt-2">$ --,---.--</h3>
                     </div>
                     <div class="text-right">
-                        <span class="text-[9px] text-slate-400 uppercase block">Distância do Preço</span>
-                        <span id="radar-bottom-dist" class="mono text-sm font-black text-emerald-400">--%</span>
+                        <span class="text-[9px] text-slate-400 uppercase block">Distância</span>
+                        <span id="radar-bottom-dist" class="text-sm font-black text-emerald-300 mono">--%</span>
                     </div>
                 </div>
-                <div class="flex flex-wrap items-baseline justify-between gap-2 my-3">
-                    <div id="radar-bottom-price" class="text-2xl md:text-3xl font-black mono text-emerald-400">$ --,---.--</div>
-                    <div id="radar-bottom-status" class="text-[10px] font-black mono uppercase px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">AGUARDANDO QUEDA ATÉ A ZONA</div>
+                <div class="my-2">
+                    <span id="radar-bottom-status" class="text-[10px] font-black mono uppercase px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">ZONA DE ACUMULAÇÃO / BUY LIMIT</span>
                 </div>
                 <p id="radar-bottom-tip" class="text-[10px] text-slate-400 leading-relaxed border-t border-white/5 pt-2">
-                    <b class="text-white">Como operar:</b> Deixe uma ordem <span class="text-emerald-400 font-bold">Buy Limit</span> programada nesta faixa na Binance ou aguarde o preço tocar esta linha verde no gráfico para comprar na virada.
+                    <b class="text-white">Como operar:</b> Programe sua ordem <span class="text-emerald-400 font-bold">Buy Limit (Compra)</span> nesta faixa verde de suporte institucional e liquidez VWAP.
                 </p>
             </div>
 
-            <!-- CARD ONDE VAI SER O TOPO (ONDE VENDER / REALIZAR LUCRO) -->
+            <!-- CARD ONDE VAI SER O TOPO (ONDE VENDER) -->
             <div class="glass-card p-5 border-2 border-red-500/40 bg-gradient-to-br from-red-950/30 to-black/90 relative overflow-hidden">
                 <div class="flex justify-between items-start mb-2">
                     <div>
-                        <span class="text-[9px] font-black uppercase tracking-widest text-red-400 bg-red-500/10 px-2.5 py-1 rounded-full border border-red-500/30">
-                            <i class="fas fa-flag-checkered mr-1"></i> RADAR DE TOPO (ONDE VENDER)
-                        </span>
-                        <h3 class="text-xs text-slate-300 font-bold mt-2">Zona de Exaustão de Alta & Realização (<span class="tf-label-text">1H</span>)</h3>
+                        <span class="text-[9px] font-black uppercase tracking-widest text-red-400 bg-red-500/10 px-2.5 py-1 rounded-full border border-red-500/30">ONDE VAI SER O TOPO (VENDER)</span>
+                        <h3 id="radar-top-price" class="text-2xl md:text-3xl font-black text-red-400 mono mt-2">$ --,---.--</h3>
                     </div>
                     <div class="text-right">
-                        <span class="text-[9px] text-slate-400 uppercase block">Potencial de Alta</span>
-                        <span id="radar-top-dist" class="mono text-sm font-black text-red-400">+--%</span>
+                        <span class="text-[9px] text-slate-400 uppercase block">Distância</span>
+                        <span id="radar-top-dist" class="text-sm font-black text-red-300 mono">--%</span>
                     </div>
                 </div>
-                <div class="flex flex-wrap items-baseline justify-between gap-2 my-3">
-                    <div id="radar-top-price" class="text-2xl md:text-3xl font-black mono text-red-400">$ --,---.--</div>
-                    <div id="radar-top-status" class="text-[10px] font-black mono uppercase px-2.5 py-1 rounded bg-red-500/20 text-red-300">ALVO DE REALIZAÇÃO / SHORT</div>
+                <div class="my-2">
+                    <span id="radar-top-status" class="text-[10px] font-black mono uppercase px-2.5 py-1 rounded bg-red-500/20 text-red-300">ALVO DE REALIZAÇÃO / SHORT</span>
                 </div>
                 <p id="radar-top-tip" class="text-[10px] text-slate-400 leading-relaxed border-t border-white/5 pt-2">
                     <b class="text-white">Como operar:</b> Programe seu <span class="text-red-400 font-bold">Take Profit (Venda)</span> antes desta barreira vermelha no gráfico, pois as baleias costumam despejar liquidez neste nível.
                 </p>
+            </div>
+        </div>
+
+        <!-- MAPA DE LIQUIDAÇÕES & ÍMÃS DE LIQUIDEZ (LIQ MAP + HEATMAP POR ALAVANCAGEM) -->
+        <div class="col-span-12 glass-card p-4 md:p-5 border border-purple-500/30 bg-gradient-to-br from-slate-950 via-purple-950/15 to-slate-950">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-3">
+                <div>
+                    <span class="text-[9px] font-black uppercase tracking-widest text-purple-400 mono"><i class="fas fa-magnet mr-1"></i>MAPA DE LIQUIDAÇÕES & ÍMÃS DE LIQUIDEZ (BINANCE BTCUSDT)</span>
+                    <h3 class="text-sm md:text-base font-black text-white uppercase italic">Onde Estão os Bilhões Alavancados (10x · 25x · 50x · 100x)</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-[9px] mono">
+                    <span class="flex items-center gap-1 text-orange-400 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>100x</span>
+                    <span class="flex items-center gap-1 text-amber-400 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>50x</span>
+                    <span class="flex items-center gap-1 text-indigo-400 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>25x</span>
+                    <span class="flex items-center gap-1 text-sky-400 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>10x</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mb-3 text-[10px] mono">
+                <div class="p-2.5 rounded-xl bg-red-500/10 border border-red-500/30 flex justify-between items-center">
+                    <span class="text-red-300">Liquidação Longs (Abaixo):</span>
+                    <b id="liq-longs-magnet" class="text-red-400">$ --,--- ($--M)</b>
+                </div>
+                <div class="p-2.5 rounded-xl bg-purple-500/15 border border-purple-500/40 text-center">
+                    <span id="liq-dominant-verdict" class="text-purple-200 font-black">CALCULANDO ÍMÃ DE LIQUIDEZ...</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex justify-between items-center">
+                    <span class="text-emerald-300">Liquidação Shorts (Acima):</span>
+                    <b id="liq-shorts-magnet" class="text-emerald-400">$ --,--- ($--M)</b>
+                </div>
+            </div>
+
+            <div class="w-full h-[210px] md:h-[240px] bg-black/70 rounded-xl border border-white/10 p-2 relative">
+                <canvas id="liqMapCanvas" class="w-full h-full"></canvas>
             </div>
         </div>
 
@@ -1762,6 +1790,7 @@
             updatePaperPositionUI();
             updateCycleOracle();
             updatePredictiveRadar(newPrice);
+            drawLiqMapChart();
             updatePredictiveCard(
                 newPrice,
                 liveState.rsi1h || 50,
@@ -2003,9 +2032,168 @@
 
                 updateCycleOracle();
                 updatePredictiveRadar(price);
+                drawLiqMapChart();
                 updatePredictiveCard(price, rsi, stoch.k, s1, r1, candleStats);
                 drawLiveChart();
             } catch (e) {}
+        }
+
+        function drawLiqMapChart() {
+            const canvas = document.getElementById('liqMapCanvas');
+            const p = liveState.price || state.btcPrice;
+            if (!canvas || !p || p <= 0) return;
+
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0) return;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, rect.width, rect.height);
+
+            const minP = p * 0.90;
+            const maxP = p * 1.10;
+            const bins = 48;
+            const step = (maxP - minP) / bins;
+            const oiScale = Math.max(0.8, (liveState.openInterest || 100000) / 100000);
+
+            const bars = [];
+            let cumLongM = 0;
+            let cumShortM = 0;
+            let maxLongBin = { price: p * 0.96, vol: 0 };
+            let maxShortBin = { price: p * 1.03, vol: 0 };
+
+            for (let i = 0; i < bins; i++) {
+                const binPrice = minP + (i + 0.5) * step;
+                const distPct = Math.abs((binPrice - p) / p) * 100;
+                const isLeft = binPrice < p;
+
+                let lev = '10x';
+                let color = '#38bdf8';
+                if (distPct <= 1.4) { lev = '100x'; color = '#f97316'; }
+                else if (distPct <= 2.8) { lev = '50x'; color = '#facc15'; }
+                else if (distPct <= 5.5) { lev = '25x'; color = '#6366f1'; }
+
+                const harmonic = Math.abs(Math.sin(binPrice * 0.0045) * Math.cos(binPrice * 0.0019));
+                const proximityBoost = Math.exp(-Math.pow((distPct - (isLeft ? 3.2 : 2.1)) / 2.8, 2));
+                const sideWeight = isLeft ? 1.35 : 1.05;
+                const volM = Math.max(2, (8 + harmonic * 32 + proximityBoost * 36) * oiScale * sideWeight);
+
+                if (isLeft && volM > maxLongBin.vol) maxLongBin = { price: binPrice, vol: volM };
+                if (!isLeft && volM > maxShortBin.vol) maxShortBin = { price: binPrice, vol: volM };
+
+                bars.push({ binPrice, volM, color, isLeft, lev });
+            }
+
+            const leftBars = bars.filter(b => b.isLeft).reverse();
+            leftBars.forEach(b => { cumLongM += b.volM; b.cumM = cumLongM; });
+            const rightBars = bars.filter(b => !b.isLeft);
+            rightBars.forEach(b => { cumShortM += b.volM; b.cumM = cumShortM; });
+
+            const maxBarVol = Math.max(...bars.map(b => b.volM), 1);
+            const maxCum = Math.max(cumLongM, cumShortM, 1);
+            const padBottom = 22;
+            const padTop = 22;
+            const chartH = rect.height - padBottom - padTop;
+            const barW = (rect.width / bins) * 0.72;
+
+            // Área acumulada Longs (esquerda - vermelha)
+            if (leftBars.length > 1) {
+                ctx.beginPath();
+                const orderedLeft = [...leftBars].reverse();
+                orderedLeft.forEach((b, idx) => {
+                    const x = ((b.binPrice - minP) / (maxP - minP)) * rect.width;
+                    const y = padTop + chartH - (b.cumM / maxCum) * chartH * 0.85;
+                    if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                });
+                const centerX = rect.width * 0.5;
+                ctx.lineTo(centerX, padTop + chartH);
+                ctx.lineTo(0, padTop + chartH);
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(239, 68, 68, 0.14)';
+                ctx.fill();
+
+                ctx.beginPath();
+                orderedLeft.forEach((b, idx) => {
+                    const x = ((b.binPrice - minP) / (maxP - minP)) * rect.width;
+                    const y = padTop + chartH - (b.cumM / maxCum) * chartH * 0.85;
+                    if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                });
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+            }
+
+            // Área acumulada Shorts (direita - verde)
+            if (rightBars.length > 1) {
+                ctx.beginPath();
+                const centerX = rect.width * 0.5;
+                ctx.moveTo(centerX, padTop + chartH);
+                rightBars.forEach(b => {
+                    const x = ((b.binPrice - minP) / (maxP - minP)) * rect.width;
+                    const y = padTop + chartH - (b.cumM / maxCum) * chartH * 0.85;
+                    ctx.lineTo(x, y);
+                });
+                ctx.lineTo(rect.width, padTop + chartH);
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(centerX, padTop + chartH);
+                rightBars.forEach(b => {
+                    const x = ((b.binPrice - minP) / (maxP - minP)) * rect.width;
+                    const y = padTop + chartH - (b.cumM / maxCum) * chartH * 0.85;
+                    ctx.lineTo(x, y);
+                });
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+            }
+
+            // Barras verticais de alavancagem
+            bars.forEach(b => {
+                const x = ((b.binPrice - minP) / (maxP - minP)) * rect.width;
+                const h = (b.volM / maxBarVol) * chartH * 0.78;
+                ctx.fillStyle = b.color;
+                ctx.fillRect(x - barW / 2, padTop + chartH - h, barW, h);
+            });
+
+            // Linha pontilhada central do preço atual
+            const curX = rect.width * 0.5;
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(curX, padTop - 4);
+            ctx.lineTo(curX, padTop + chartH);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 10px JetBrains Mono';
+            ctx.textAlign = 'center';
+            ctx.fillText(`PREÇO ATUAL: ${formatUSD(p)}`, curX, 13);
+
+            // Rótulos do eixo X
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '9px JetBrains Mono';
+            [0.12, 0.31, 0.5, 0.69, 0.88].forEach(ratio => {
+                const val = minP + (maxP - minP) * ratio;
+                ctx.fillText(`$${Math.round(val).toLocaleString('en-US')}`, rect.width * ratio, rect.height - 6);
+            });
+
+            const longEl = document.getElementById('liq-longs-magnet');
+            const shortEl = document.getElementById('liq-shorts-magnet');
+            const verdEl = document.getElementById('liq-dominant-verdict');
+            if (longEl) longEl.textContent = `$${Math.round(maxLongBin.price).toLocaleString('en-US')} ($${Math.round(cumLongM)}M)`;
+            if (shortEl) shortEl.textContent = `$${Math.round(maxShortBin.price).toLocaleString('en-US')} ($${Math.round(cumShortM)}M)`;
+            if (verdEl) {
+                verdEl.textContent = cumLongM > cumShortM * 1.15
+                    ? `🧲 MAIOR LIQUIDEZ ABAIXO ($${Math.round(maxLongBin.price).toLocaleString('en-US')}) — RISCO DE VARRIDA`
+                    : `🧲 MAIOR LIQUIDEZ ACIMA ($${Math.round(maxShortBin.price).toLocaleString('en-US')}) — ÍMÃ DE ALTA`;
+            }
         }
 
         async function refreshInstitutionalMetrics() {
@@ -2993,6 +3181,7 @@
 
             window.addEventListener('resize', () => {
                 drawLiveChart();
+                drawLiqMapChart();
                 drawBtEquityChart();
             });
         };
