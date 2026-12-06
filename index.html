@@ -425,6 +425,36 @@
                 </div>
             </div>
 
+            <!-- RASTREADOR DE COMPRA REAL NA BINANCE ("COMPREI A $ X -> AVISAR HORA DE VENDER") -->
+            <div class="mb-4 p-3.5 rounded-xl bg-black/80 border border-emerald-500/30">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
+                    <div>
+                        <span class="text-[9px] font-black text-emerald-400 uppercase mono block"><i class="fas fa-crosshairs mr-1"></i>MARCAR MINHA COMPRA REAL NA BINANCE (ALERTA DE VENDA COM LUCRO)</span>
+                        <p class="text-[10px] text-slate-400">Informe o valor que você pagou na Binance (ex: 47000) para a plataforma vigiar a alta e tocar o alerta vermelho na hora certa de vender:</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                        <div class="relative flex-1 sm:flex-initial">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 mono text-xs font-black">$</span>
+                            <input type="number" id="my-binance-buy-input" placeholder="Ex: 47000" step="any" class="w-full sm:w-36 bg-slate-900 border border-white/15 rounded-xl pl-7 pr-3 py-2 text-white mono text-xs font-black focus:outline-none focus:border-emerald-400">
+                        </div>
+                        <button onclick="fillCurrentPriceToTracker()" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-[9px] font-black uppercase mono" title="Usar preço atual">Preço Atual</button>
+                        <button onclick="registerMyBinanceBuy()" class="btn-neural px-4 py-2 rounded-xl bg-emerald-500 text-black font-black text-[10px] uppercase tracking-wider">
+                            <i class="fas fa-check-circle mr-1"></i> MARCAR COMPRA & VIGIAR VENDA
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PAINEL ATIVO DA MINHA COMPRA MARCADA -->
+                <div id="my-tracked-buy-bar" class="hidden mt-3 pt-3 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[10px] mono">
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <span class="text-slate-300">Sua Compra: <b id="tracked-buy-price" class="text-white">$ --,---.--</b></span>
+                        <span class="text-slate-300">Lucro Atual: <b id="tracked-buy-pnl" class="text-emerald-400">+0.00%</b></span>
+                        <span class="text-slate-300">Alvo Venda Automático: <b id="tracked-sell-target" class="text-amber-400">$ --,---.--</b></span>
+                    </div>
+                    <button onclick="clearMyBinanceBuy()" class="px-2.5 py-1 rounded bg-red-500/20 hover:bg-red-500/30 text-red-300 font-bold text-[9px] uppercase">Limpar Marcação</button>
+                </div>
+            </div>
+
             <!-- BARRA DE STATUS DO VIGIA AUTOMÁTICO DE VENDA/COMPRA -->
             <div id="alert-monitor-banner" class="hidden mb-3 px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-2 text-[10px] mono">
                 <span class="text-emerald-400 font-black flex items-center gap-2">
@@ -1097,15 +1127,57 @@
             btEquityPoints: [1000],
             alertsEnabled: false,
             lastOracleAlertKey: '',
-            criticalPriceVal: 0
+            criticalPriceVal: 0,
+            myBinanceBuyPrice: 0,
+            myBinancePeakPrice: 0
         };
 
         try {
             const savedBal = localStorage.getItem('nt_paper_balance');
             const savedPos = localStorage.getItem('nt_active_position');
+            const savedMyBuy = localStorage.getItem('nt_my_binance_buy');
             if (savedBal) liveState.paperBalance = parseFloat(savedBal) || 1000;
             if (savedPos) liveState.activePosition = JSON.parse(savedPos);
+            if (savedMyBuy) {
+                liveState.myBinanceBuyPrice = parseFloat(savedMyBuy) || 0;
+                liveState.myBinancePeakPrice = liveState.myBinanceBuyPrice;
+            }
         } catch (e) {}
+
+        function fillCurrentPriceToTracker() {
+            const p = liveState.price || state.btcPrice;
+            const inp = document.getElementById('my-binance-buy-input');
+            if (p && inp) inp.value = p.toFixed(2);
+        }
+
+        function registerMyBinanceBuy() {
+            const inp = document.getElementById('my-binance-buy-input');
+            const val = parseFloat(inp ? inp.value : 0);
+            if (!val || val <= 0) {
+                showToast("DIGITE O PREÇO DA SUA COMPRA NA BINANCE!");
+                return;
+            }
+            liveState.myBinanceBuyPrice = val;
+            liveState.myBinancePeakPrice = Math.max(val, liveState.price || val);
+            liveState.lastOracleAlertKey = '';
+            try { localStorage.setItem('nt_my_binance_buy', val.toString()); } catch (e) {}
+
+            if (!liveState.alertsEnabled) {
+                toggleSmartAlerts();
+            }
+            updateCycleOracle();
+            showToast(`COMPRA MARCADA EM ${formatUSD(val)} — VIGIANDO HORA DE VENDER!`);
+        }
+
+        function clearMyBinanceBuy() {
+            liveState.myBinanceBuyPrice = 0;
+            liveState.myBinancePeakPrice = 0;
+            const inp = document.getElementById('my-binance-buy-input');
+            if (inp) inp.value = '';
+            try { localStorage.removeItem('nt_my_binance_buy'); } catch (e) {}
+            updateCycleOracle();
+            showToast("MARCAÇÃO DE COMPRA REMOVIDA");
+        }
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -1148,16 +1220,50 @@
 
             let rallyTarget = liveState.lockedTop || (p * 1.035);
             let sellZone = rallyTarget;
+            let customSellTriggered = false;
+            let customSellReason = "";
+
+            const trackedBar = document.getElementById('my-tracked-buy-bar');
+            if (liveState.myBinanceBuyPrice > 0) {
+                const myBuy = liveState.myBinanceBuyPrice;
+                if (p > liveState.myBinancePeakPrice) liveState.myBinancePeakPrice = p;
+
+                const profitPct = ((p - myBuy) / myBuy) * 100;
+                const minTargetMult = tf === '15m' ? 1.015 : tf === '1h' ? 1.03 : tf === '4h' ? 1.055 : 1.10;
+                const personalTarget = Math.max(myBuy * minTargetMult, liveState.lockedTop || (myBuy * 1.04));
+                sellZone = personalTarget;
+                rallyTarget = personalTarget;
+
+                if (trackedBar) {
+                    trackedBar.classList.remove('hidden');
+                    document.getElementById('tracked-buy-price').textContent = formatUSD(myBuy);
+                    const pnlEl = document.getElementById('tracked-buy-pnl');
+                    pnlEl.textContent = `${profitPct >= 0 ? '+' : ''}${profitPct.toFixed(2)}% (${profitPct >= 0 ? '+' : ''}${formatUSD(p - myBuy)})`;
+                    pnlEl.className = profitPct >= 0 ? "text-emerald-400 font-black" : "text-red-400 font-black";
+                    document.getElementById('tracked-sell-target').textContent = formatUSD(personalTarget);
+                }
+
+                const pullbackFromPeak = ((liveState.myBinancePeakPrice - p) / liveState.myBinancePeakPrice) * 100;
+                if (p >= personalTarget * 0.997) {
+                    customSellTriggered = true;
+                    customSellReason = `META ATINGIDA! Você comprou em ${formatUSD(myBuy)} e agora está em ${formatUSD(p)} (+${profitPct.toFixed(2)}%). Hora de vender na Binance!`;
+                } else if (profitPct >= 1.2 && pullbackFromPeak >= 0.65 && liveState.obiRatio < 46) {
+                    customSellTriggered = true;
+                    customSellReason = `REVERSÃO NO TOPO DETECTADA! Alta bateu ${formatUSD(liveState.myBinancePeakPrice)} e virou para queda. Garanta seus +${profitPct.toFixed(2)}% de lucro agora!`;
+                }
+            } else if (trackedBar) {
+                trackedBar.classList.add('hidden');
+            }
 
             if (p >= breakoutTrigger) {
                 rallyTarget = Math.max(rallyTarget, 60620);
-                sellZone = 60620;
+                if (!liveState.myBinanceBuyPrice) sellZone = 60620;
                 if (entryBadge) { entryBadge.textContent = "🟢 ENTRAR AGORA"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-emerald-500 text-black animate-pulse"; }
                 if (entryAction) { entryAction.textContent = "COMPRAR RETOMADA DE ALTA"; entryAction.className = "text-sm font-black text-emerald-400 mono mt-1"; }
                 if (entryReason) entryReason.textContent = `BTC reconquistou o Realized Price ($53.0k) e EMA7 diária. Tendência primária virou para alta.`;
             } else if (p <= zone1Bottom) {
                 rallyTarget = Math.max(rallyTarget, 48200);
-                sellZone = rallyTarget;
+                if (!liveState.myBinanceBuyPrice) sellZone = rallyTarget;
                 if (entryBadge) { entryBadge.textContent = "🟢 ENTRAR NO FUNDO"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-emerald-500 text-black animate-pulse"; }
                 if (entryAction) { entryAction.textContent = "COMPRAR ZONA DE CAPITULAÇÃO"; entryAction.className = "text-sm font-black text-emerald-400 mono mt-1"; }
                 if (entryReason) entryReason.textContent = `Preço atingiu suporte institucional de liquidez ($41.7k–$42.2k; próximo fundo em $${zone2Bottom.toLocaleString('en-US')} / $${balancedPrice.toLocaleString('en-US')}).`;
@@ -1171,9 +1277,11 @@
 
             if (durBadge) durBadge.textContent = durationMap[tf] || '4H A 12H';
             if (targetVal) targetVal.textContent = `ATÉ ${formatUSD(rallyTarget)} (+${(((rallyTarget - p) / p) * 100).toFixed(1)}%)`;
-            if (targetReason) targetReason.textContent = `Teto projetado no candle ${tf.toUpperCase()} antes da barreira institucional (${p < breakoutTrigger ? 'EMA7 Diária $52.5k / Realized Price $53k' : 'EMA25 Diária $60.6k'}).`;
+            if (targetReason) targetReason.textContent = liveState.myBinanceBuyPrice > 0
+                ? `Alvo calculado sobre a sua compra marcada em ${formatUSD(liveState.myBinanceBuyPrice)} no tempo gráfico ${tf.toUpperCase()}.`
+                : `Teto projetado no candle ${tf.toUpperCase()} antes da barreira institucional (${p < breakoutTrigger ? 'EMA7 Diária $52.5k / Realized Price $53k' : 'EMA25 Diária $60.6k'}).`;
 
-            const isNearTop = p >= sellZone * 0.996;
+            const isNearTop = customSellTriggered || (liveState.myBinanceBuyPrice === 0 && p >= sellZone * 0.996);
             if (sellAction) sellAction.textContent = isNearTop ? `🔴 VENDA AGORA @ ${formatUSD(p)}` : `VENDER EM ${formatUSD(sellZone)}`;
             if (sellBadge) {
                 sellBadge.textContent = isNearTop ? "HORA DE VENDER!" : "ALVO DE SAÍDA";
@@ -1183,14 +1291,14 @@
             }
             if (sellReason) {
                 sellReason.textContent = isNearTop
-                    ? `Exaustão detectada na resistência! Realize o lucro da alta agora antes da correção.`
-                    : `Programe sua venda neste teto. Quando o preço tocar esta faixa com queda no OBI, o alerta dispara.`;
+                    ? (customSellReason || `Exaustão detectada na resistência! Realize o lucro da alta agora antes da correção.`)
+                    : `Programe sua venda neste teto. Quando o preço tocar esta faixa ou reverter com lucro, o alerta vermelho dispara.`;
             }
 
             if (liveState.alertsEnabled) {
                 if (isNearTop && liveState.lastOracleAlertKey !== `SELL_${Math.round(sellZone)}`) {
                     liveState.lastOracleAlertKey = `SELL_${Math.round(sellZone)}`;
-                    triggerCriticalAlert('SELL', p);
+                    triggerCriticalAlert('SELL', p, customSellReason);
                 } else if ((p >= breakoutTrigger || p <= zone1Bottom) && liveState.lastOracleAlertKey !== `BUY_${Math.round(p / 100)}`) {
                     liveState.lastOracleAlertKey = `BUY_${Math.round(p / 100)}`;
                     triggerCriticalAlert('BUY', p);
@@ -1230,7 +1338,7 @@
             showToast("SOM DE ALERTA TESTADO COM SUCESSO!");
         }
 
-        function triggerCriticalAlert(type, price) {
+        function triggerCriticalAlert(type, price, customMessage = "") {
             const isSell = type === 'SELL';
             liveState.criticalPriceVal = price;
 
@@ -1242,7 +1350,7 @@
                 try {
                     new Notification(
                         isSell ? `🔴 HORA DE VENDER BTC @ ${formatUSD(price)}` : `🟢 HORA DE COMPRAR BTC @ ${formatUSD(price)}`,
-                        { body: isSell ? "Alvo de alta atingido no Oráculo! Abra a Binance para realizar seu lucro." : "Gatilho de entrada verde confirmado no Oráculo!" }
+                        { body: customMessage || (isSell ? "Alvo de alta atingido no Oráculo! Abra a Binance para realizar seu lucro." : "Gatilho de entrada verde confirmado no Oráculo!") }
                     );
                 } catch (e) {}
             }
@@ -1262,7 +1370,7 @@
                 badge.className = "inline-block px-3 py-1 rounded-full text-[10px] font-black mono uppercase bg-red-500 text-white";
                 badge.textContent = "🔴 ALERTA DE REALIZAÇÃO DE LUCRO";
                 title.textContent = "HORA DE VENDER AGORA!";
-                desc.textContent = "O Bitcoin atingiu a zona de exaustão da alta no Oráculo. Copie o preço abaixo e finalize sua venda na Binance.";
+                desc.textContent = customMessage || "O Bitcoin atingiu a zona de exaustão da alta no Oráculo. Copie o preço abaixo e finalize sua venda na Binance.";
                 priceEl.className = "mono text-2xl font-black text-red-400";
             } else {
                 box.className = "bg-slate-950 border-2 border-emerald-500 rounded-2xl w-full max-w-md p-6 shadow-[0_0_60px_rgba(16,185,129,0.5)] text-center space-y-4";
@@ -2858,6 +2966,11 @@
         window.onload = async () => {
             updateCandleCountdown();
             setInterval(updateCandleCountdown, 1000);
+
+            if (liveState.myBinanceBuyPrice > 0) {
+                const inp = document.getElementById('my-binance-buy-input');
+                if (inp) inp.value = liveState.myBinanceBuyPrice;
+            }
 
             await fetchImmediatePrice();
             refreshOrderBookAndTicker();
